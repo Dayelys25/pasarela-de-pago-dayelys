@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasarela de Pago Segura</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="payment-container">
+        <h1>🛍️ Finalizar Pago</h1>
+        
+        <form id="payment-form">
+
+            <section class="form-section">
+                <h2>1. Información Personal</h2>
+                <div class="input-group full-width">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="input-group full-width">
+                    <label for="lastname">Apellido</label>
+                    <input type="text" id="lastname" required>
+                </div>
+                <div class="input-group full-width">
+                    <label for="dob">Fecha de Nacimiento</label>
+                    <input type="date" id="dob" required>
+                </div>
+            </section>
+            
+            <section class="form-section">
+                <h2>2. Dirección de Envío</h2>
+                <div class="input-group full-width">
+                    <label for="address">Dirección (Calle y Número)</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="input-group half-width">
+                    <label for="city">Ciudad</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="input-group half-width">
+                    <label for="zip">Código Postal</label>
+                    <input type="text" id="zip" required>
+                </div>
+                <div class="input-group full-width">
+                    <label for="country">País</label>
+                    <select id="country" required>
+                        <option value="">Seleccione un País</option>
+                        <option value="VE">Venezuela</option>
+                        <option value="CO">Colombia</option>
+                        <option value="MX">México</option>
+                        <option value="CL">Chile</option>
+                        <option value="AR">Argentina</option>
+                        <option value="ES">España</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section payment-details">
+                <h2>3. Datos de Pago</h2>
+                
+                <div class="card-icons">
+                    <span title="Visa">💳</span>
+                    <span title="Mastercard">💳</span>
+                    <span title="Amex">💳</span>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="card-name">Nombre en la Tarjeta</label>
+                    <input type="text" id="card-name" required>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="card-number">Número de Tarjeta</label>
+                    <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required maxlength="19">
+                </div>
+
+                <div class="input-group third-width">
+                    <label for="exp-month">Mes Exp.</label>
+                    <input type="number" id="exp-month" placeholder="MM" min="1" max="12" required>
+                </div>
+                <div class="input-group third-width">
+                    <label for="exp-year">Año Exp.</label>
+                    <input type="number" id="exp-year" placeholder="AA" min="25" max="35" required>
+                </div>
+                <div class="input-group third-width">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" placeholder="123" required maxlength="4">
+                </div>
+            </section>
+
+            <div class="summary">
+                <p>Total a Pagar: <span class="total-amount">$149.99 USD</span></p>
+                <button type="submit" id="pay-button">Confirmar y Pagar</button>
+                <p class="security-note">Tus datos están protegidos con encriptación SSL.</p>
+            </div>
+        </form>
+    </div>
+    </div>
+
+    <div id="payment-modal" class="modal-overlay hidden-modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="modal-icon">✅</div>
+            <h2>¡Pago Realizado con Éxito!</h2>
+            <p id="modal-message">Tu transacción de **$149.99 USD** ha sido procesada correctamente.</p>
+            <button id="modal-close-btn" class="modal-button">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
